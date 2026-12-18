@@ -129,22 +129,6 @@ jobs:
           rm -rf "$dest/.git"
           ls -la "$dest/" || true
 
-      # --- Mermaid processing ---
-      - name: Get list of doc files
-        id: getfile
-        run: |
-          echo "files=$(find "repo/${{ inputs.docs_dir }}" -name '*.md' | xargs)" >> "$GITHUB_OUTPUT"
-
-      - name: Compile mermaid
-        uses: divvun/compile-mermaid-markdown-action@main
-        with:
-          files: ${{ steps.getfile.outputs.files }}
-          output: 'repo/${{ inputs.docs_dir }}/mermaid-svgs'
-        env:
-          HIDE_CODEBLOCKS: 1
-          ABSOLUTE_IMAGE_LINKS:
-          OUTPUT_FILE_TYPE: "svg"
-
       # --- Theme data from CI ---
       # last_modified.yml: per-page "Last updated" dates.
       # ci.yml: repo visibility + canonical owner/repo, so the theme picks the
